@@ -19,7 +19,7 @@ Together: no largest Clar set is contained in a largest Fries set. The proof lis
 
 ## What is NOT proved in Lean
 
-- That the bounded faces of the plane graph are exactly the 11 cells, and that the graph is 2-connected, bipartite and plane. Lean works with the vertex list, the edge list and the cells, and the definition of "alternating cell" refers to the 11 cells. That these are the inner faces of a plane embedding was checked by a program (`check_fries_clar.py` in the Zenodo record), not by Lean.
+- That the bounded faces of the plane graph are exactly the 11 cells, and that the graph is 2-connected, bipartite and plane. Lean works with the vertex list, the edge list and the cells, and the definition of "alternating cell" refers to the 11 cells. That these are the inner faces of a plane embedding was checked by a program (`check_faces.py`, in version 2 of the Zenodo record; all versions: 10.5281/zenodo.24064868), not by Lean.
 - Nothing about any other graph, and nothing about benzenoids or chemistry.
 - That nobody has given a counterexample to a related statement elsewhere. (For fullerenes, which are not bipartite, Hartung, J. Math. Chem. 52 (2014) 990 to 1006, already gave a counterexample.)
 
