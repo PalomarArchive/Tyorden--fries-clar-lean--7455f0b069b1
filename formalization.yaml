@@ -1,0 +1,144 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+# formalization.yaml v0.4 (https://github.com/mathlib-initiative/formalization.yaml)
+version: "v0.4"
+
+project:
+  name: "An 11-cell polyomino with Fries number 8, reached by one matching holding at most 4 disjoint cells, and Clar number 5"
+  description: >-
+    Lean 4 proof of counted facts about one explicit plane bipartite graph, a polyomino of 11
+    unit cells given by its cell list. An enumerator proved complete lists its perfect
+    matchings, and Lean's kernel computes: there are 116; the Fries number (most alternating
+    cells in one matching) is 8, reached by exactly one matching; the Clar number (most pairwise
+    disjoint alternating cells) is 5; the alternating cells of the Fries matching hold at most 4
+    disjoint cells. Bérczi-Kovács and Frank call the related question still open. Not proved in
+    Lean: that the inner faces are exactly the 11 cells, and that the graph is 2-connected,
+    bipartite and plane (checked by program). No native_decide; only the axioms propext,
+    Quot.sound, Classical.choice.
+  authors:
+    - "Tyler Satchel Orden"
+  responsible_maintainers:
+    - "Tyler Satchel Orden"
+  license: "MIT"
+  # Extra keys (allowed by the standard): identifiers for the author and the repository.
+  author_orcid: "https://orcid.org/0009-0004-9205-7422"
+  repository_url: "https://github.com/Tyorden/fries-clar-lean"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C70", "05C10"]
+
+sources:
+  - title: "A network flow approach to a common generalization of Clar and Fries numbers"
+    authors:
+      - "Erika Bérczi-Kovács"
+      - "András Frank"
+    id: "https://doi.org/10.1016/j.disc.2024.114145"
+    type: "paper"
+    location: "Discrete Mathematics 347 (2024), article 114145; arXiv:2307.03285; the open question whether a perfectly matchable plane bipartite graph always has a largest Clar set that extends to a largest Fries set"
+    relationship: "background"
+    note: >-
+      The authors call the question still open; the statement is a popular conjecture that they
+      cite, not their own. This project proves counted facts about one explicit graph that bear
+      on it; it does not formalize their paper. The definitions of perfect matching, alternating
+      cell, Fries number and Clar number are the usual ones for a polyomino, written out in
+      FriesClar/Proof.lean.
+    author_endorsement: "not-contacted"
+  - title: "Clar and Fries counterexample record (11-square polyomino, with check_fries_clar.py)"
+    authors:
+      - "Tyler Satchel Orden"
+    id: "https://doi.org/10.5281/zenodo.24064869"
+    type: "other"
+    location: "README.md (the cell list) and check_fries_clar.py (lists every perfect matching)"
+    relationship: "formalizes"
+    note: >-
+      Data record by the author of this formalization (Zenodo; no person has refereed it). The
+      cell list in Challenge.lean is copied from it. The record's Python checker also checks the
+      face structure, which the Lean files do not.
+    author_endorsement: "participated"
+
+status:
+  scope: >-
+    Formalized and proved, for the graph given by the explicit cell list: it has 116 perfect
+    matchings; the largest number of alternating cells of one perfect matching is 8 and exactly
+    one perfect matching reaches it; the largest number of pairwise vertex-disjoint alternating
+    cells of one perfect matching is 5; and in a perfect matching with 8 alternating cells,
+    every set of pairwise vertex-disjoint alternating cells has at most 4 cells. Not done: that
+    the bounded faces of the plane graph are exactly the 11 cells, and that the graph is
+    2-connected, bipartite and plane (checked by program only); any other graph; anything
+    about benzenoids or chemistry; anything about the literature.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+  main_results:
+    - declaration: "FriesClar.fries_clar_polyomino"
+      file: "FriesClar/Proof.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Claude (Anthropic) (search and checking code)", "Claude Opus 5.5 (Lean files and checks)", "Claude Sonnet 5.5 (assembly of this repository)"]
+      framework: "Claude Code"
+      tool_setup: >-
+        AI-assisted, under the author's direction. Claude wrote and ran the search and checking
+        code behind the Zenodo record. Claude Opus 5.5 wrote the Lean files and built them with
+        Lean 4.35.0 and Mathlib v4.35.0 on 12 December 2026; Claude Sonnet 5.5 assembled this
+        repository. The kernel checks every claim; the enumerator and the programs are not
+        trusted.
+      cost:
+        wall_time: "the proof file builds in about 17 minutes; the Lean files were written on 12 December 2026"
+        spend_usd: "subscription-based, not tracked"
+        hardware: "one laptop"
+      prompting_notes: >-
+        Prompt logs are not included. The task given to the model was to state the counted
+        facts about the polyomino from its cell list and prove them with kernel computation, no
+        sorry and no native_decide.
+  spend_usd: "subscription-based, not tracked"
+  notes: >-
+    Claude (Anthropic), a large language model, assisted this work under my direction: it wrote
+    and ran the search and checking code, checked the results and the literature, and assisted
+    with the writing throughout; the text is my own and I take full responsibility for it. No
+    AI system is an author.
+
+fidelity:
+  divergences: >-
+    Points are pairs of integers. A cell is named by its lower-left corner; its four sides are
+    2-element sets of corners. The vertex set V is all cell corners and the edge set E is all
+    cell sides (a side shared by two cells is one edge). A perfect matching is a subset of E in
+    which every vertex lies in exactly one edge. A cell is alternating for a matching M when
+    both its horizontal sides or both its vertical sides are in M; this is the usual
+    alternating 4-cycle for a square face. "Pairwise vertex-disjoint" is Disjoint of the sets of
+    corners. The Fries number is stated as an upper bound 8 on the alternating cells of every
+    perfect matching together with a matching that reaches 8 and a uniqueness statement; the
+    Clar number is stated likewise with the bound 5. The statement that a largest Clar set
+    lies in no largest Fries set is stated as: in every perfect matching with 8 alternating
+    cells, every pairwise vertex-disjoint subset of its alternating cells has at most 4 cells.
+    That the bounded faces of the plane graph are exactly the 11 cells (so that "alternating
+    face" means "alternating cell") is not a Lean statement; it is checked by program.
+
+review:
+  status: "agent-reviewed"
+  reviewers:
+    - "Claude Opus 5.5 (Anthropic), independent check by a fresh session that did not write the Lean files, 12 December 2026: definitions compared with the TeX of arXiv:2307.03285v2, its own program gives 24 vertices, 34 edges, 116 matchings, Fries number 8 (one matching), Clar number 5 and at most 4 disjoint cells in the Fries matching; verdict that the Lean claim matches, from the recorded kernel run"
+  notes: >-
+    Reviewed by AI sessions only; not reviewed by a human other than the author. The face
+    structure is not reviewed in Lean.
+
+alignment:
+  namespace: "FriesClar"
+  statements:
+    - source: "Fries number 8 reached by exactly one perfect matching; Clar number 5; no largest Clar set inside the largest Fries set (Zenodo record 10.5281/zenodo.24064869, README)"
+      lean: "FriesClar.fries_clar_polyomino"
+      module: "FriesClar.Proof"
+      status: "proved"
+    - source: "Definitions: cells, vertices, edges, perfect matching, alternating cell, disjoint cells"
+      lean: "FriesClar.cells, FriesClar.V, FriesClar.E, FriesClar.IsPerfectMatching, FriesClar.alt, FriesClar.PairwiseDisjointCells"
+      module: "FriesClar.Proof"
+      status: "other"
+      note: "Definitions, repeated word for word in Challenge.lean."
+
+acknowledgements: >-
+  Lean 4 and Mathlib.

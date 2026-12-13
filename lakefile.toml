@@ -1,0 +1,23 @@
+name = "fries_clar_lean"
+version = "0.1.0"
+defaultTargets = ["FriesClar", "Challenge", "Solution"]
+
+# Mathlib v4.35.0, as in the author's earlier Lean projects.
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "v4.35.0"
+
+# The definitions and the proof (FriesClar/Proof.lean), and the sanity checks of the definitions
+# (FriesClar/Anchors.lean; not imported by Solution; they restate the definitions in a separate module). The root module FriesClar.lean imports the proof only.
+[[lean_lib]]
+name = "FriesClar"
+globs = ["FriesClar", "FriesClar.+"]
+
+# The registry pair named in comparator.json: the statements alone, with `sorry`, and the
+# module that connects them to the proofs.
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "Solution"

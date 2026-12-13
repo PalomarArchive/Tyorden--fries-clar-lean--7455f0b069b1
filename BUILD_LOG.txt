@@ -1,0 +1,58 @@
+BUILD LOG, fries-clar-lean, 12 December 2026 (clock times from date, US Eastern)
+Lean leanprover/lean4:v4.35.0; Mathlib v4.35.0 (commit 56a005855ea17e0b0958f73ec801ae140b0a1679), .lake/packages is a local link to an already built Mathlib; no lake update, no cache get, no Mathlib rebuild.
+
+== 1. lake build (ulimit -t 3000; nice), clean .lake/build, started 21:15:36, finished 21:32:54 ==
+⚠ [9047/9054] Built Challenge (3.7s)
+warning: Challenge.lean:57:8: declaration uses `sorry`
+✔ [9049/9054] Built FriesClar.Anchors (40s)
+✔ [9050/9054] Built FriesClar.Proof (1025s)
+✔ [9051/9054] Built FriesClar (3.8s)
+✔ [9053/9054] Built Solution (3.2s)
+Build completed successfully (9054 jobs).
+nice lake build  272.24s user 491.80s system 73% cpu 17:18.06 total
+(the one sorry warning is the statement in Challenge.lean; intended)
+
+== 2. lake env lean Axioms.lean ==
+'FriesClar.fries_clar_polyomino' depends on axioms: [propext, Classical.choice, Quot.sound]
+(no Lean.ofReduceBool, no sorryAx)
+
+== 3. lake env lean --run tools/CompareStatements.lean $(cat tools/compare_names.txt) ==
+FriesClar.fries_clar_polyomino: type identical in Challenge and Solution: true
+FriesClar.fries_clar_polyomino: 680 constants in the statement's closure, 0 differ
+FriesClar.fries_clar_polyomino: of these, declared in Challenge itself: #[FriesClar.E, FriesClar.IsPerfectMatching, FriesClar.PairwiseDisjointCells, FriesClar.Pt, FriesClar.V, FriesClar.alt, FriesClar.bottom, FriesClar.cells, FriesClar.corners, FriesClar.left, FriesClar.right, FriesClar.top]
+FriesClar.fries_clar_polyomino: axioms used by the Solution proof: #[Classical.choice, Quot.sound, propext]
+FriesClar.fries_clar_polyomino: Challenge placeholder uses sorryAx: true
+RESULT: PASS
+
+== 4. grep -rn -E "native_decide|sorry|axiom |unsafe|implemented_by|ofReduceBool" --include=*.lean (outside .lake) ==
+tools/CompareStatements.lean:16:3. the proof in `Solution` depends on no axiom other than `propext`, `Quot.sound` and
+tools/CompareStatements.lean:90:public unsafe def main (args : List String) : IO UInt32 := do
+tools/CompareStatements.lean:129:        ok := false; IO.println s!"FAIL {thm}: uses the axiom {n}"
+tools/CompareStatements.lean:132:    IO.println s!"{thm}: Challenge placeholder uses sorryAx: {call.contains ``sorryAx}"
+Challenge.lean:8:Dec 12 2026. Statement only (proof is `sorry`).
+Challenge.lean:69:        PairwiseDisjointCells F → F.card ≤ 4) := sorry
+(Challenge.lean:69 is the one intended sorry line; Challenge.lean:8 is a comment; the tools/CompareStatements.lean lines are the words in the comparison tool itself, copied from the author's difference triangle set repository. FriesClar/, Solution.lean and Axioms.lean: no hit.)
+
+== 5. statement text against the source Statement.lean (/Users/tylerorden/Desktop/MathProofs/control/open_problems_run_2026-12-12/lane_4_lean_reattack/fries_clar/Statement.lean) ==
+theorems in source Statement.lean: 1 in Challenge.lean: 1
+fries_clar_polyomino IDENTICAL TEXT
+definitions block (namespace .. before first theorem): IDENTICAL TEXT
+-- full diff, source Statement.lean (<) against Challenge.lean (>); the only changes are the module header, the removed internal label 'Lane 4,' and the initial of Bérczi-Kovács (K. to E., Erika, as on arXiv:2307.03285), all in comments:
+1c1
+< import Mathlib
+---
+> module
+2a3,6
+> public import Mathlib
+> 
+> @[expose] public section
+> 
+4,5c8,9
+< Lane 4, Dec 12 2026. Statement only (proof is `sorry`).
+< Source of the question: K. Bérczi-Kovács and A. Frank, Discrete Mathematics 347 (2024),
+---
+> Dec 12 2026. Statement only (proof is `sorry`).
+> Source of the question: E. Bérczi-Kovács and A. Frank, Discrete Mathematics 347 (2024),
+
+== 6. definitions in Challenge.lean against definitions in FriesClar/Proof.lean (text, from namespace to the theorem / the proof machinery) ==
+IDENTICAL TEXT
