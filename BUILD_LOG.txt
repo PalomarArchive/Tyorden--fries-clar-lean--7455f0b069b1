@@ -31,7 +31,7 @@ tools/CompareStatements.lean:129:        ok := false; IO.println s!"FAIL {thm}: 
 tools/CompareStatements.lean:132:    IO.println s!"{thm}: Challenge placeholder uses sorryAx: {call.contains ``sorryAx}"
 Challenge.lean:8:Dec 12 2026. Statement only (proof is `sorry`).
 Challenge.lean:69:        PairwiseDisjointCells F → F.card ≤ 4) := sorry
-(Challenge.lean:69 is the one intended sorry line; Challenge.lean:8 is a comment; the tools/CompareStatements.lean lines are the words in the comparison tool itself, copied from the author's difference triangle set repository. FriesClar/, Solution.lean and Axioms.lean: no hit.)
+(Challenge.lean:69 is the one intended sorry line; Challenge.lean:8 is a comment; the tools/CompareStatements.lean lines are the words in the comparison tool itself. FriesClar/, Solution.lean and Axioms.lean: no hit.)
 
 == 5. statement text against the source Statement.lean (the earlier single-file version, Statement.lean) ==
 theorems in source Statement.lean: 1 in Challenge.lean: 1

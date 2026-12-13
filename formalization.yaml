@@ -122,9 +122,9 @@ fidelity:
 review:
   status: "agent-reviewed"
   reviewers:
-    - "Claude Opus 5.5 (Anthropic), independent check by a fresh session that did not write the Lean files, 12 December 2026: definitions compared with the TeX of arXiv:2307.03285v2, its own program gives 24 vertices, 34 edges, 116 matchings, Fries number 8 (one matching), Clar number 5 and at most 4 disjoint cells in the Fries matching; verdict that the Lean claim matches, from the recorded kernel run"
+    - "Claude Opus 5.5 (Anthropic), independent check by a separate Claude Opus 5.5 instance that did not write the Lean files, 12 December 2026: definitions compared with the TeX of arXiv:2307.03285v2, its own program gives 24 vertices, 34 edges, 116 matchings, Fries number 8 (one matching), Clar number 5 and at most 4 disjoint cells in the Fries matching; verdict that the Lean claim matches, from the recorded kernel run"
   notes: >-
-    Reviewed by AI sessions only; not reviewed by a human other than the author. The face
+    Reviewed by AI systems only; not reviewed by a human other than the author. The face
     structure is not reviewed in Lean.
 
 alignment:

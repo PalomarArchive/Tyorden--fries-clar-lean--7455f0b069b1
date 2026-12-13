@@ -1,6 +1,6 @@
 # An 11-cell polyomino whose only Fries structure holds no largest Clar set, checked in Lean 4
 
-**Author:** Tyler Satchel Orden, independent researcher, ORCID 0009-0004-9205-7422.
+**Author:** Tyler Satchel Orden, independent researcher, Los Angeles; ORCID 0009-0004-9205-7422.
 
 Lean 4 proof of counted facts about one explicit plane bipartite graph, the polyomino of 11 unit squares ("cells") of Zenodo record 10.5281/zenodo.24064869. A perfect matching of the graph makes a cell alternating when both horizontal sides or both vertical sides of the cell are in the matching. The Fries number is the largest number of alternating cells of one perfect matching. The Clar number is the largest number of pairwise vertex-disjoint alternating cells of one perfect matching. The question whether every perfectly matchable plane bipartite graph has a largest Clar set that extends to a largest Fries set is one that Bérczi-Kovács and Frank call still open; the statement is a popular conjecture that they cite. With the face structure described below (checked by program, not by Lean), this graph is a counterexample to it: its Fries number is 8, reached by exactly one perfect matching, and the alternating cells of that matching contain at most 4 pairwise disjoint cells, while its Clar number is 5. No `native_decide` is used, and no proof uses `sorry` (only `Challenge.lean`, the registry's statement file, has a `sorry` placeholder, by design). The proofs use only the axioms `propext`, `Classical.choice` and `Quot.sound`. No person has refereed the proof or the statement.
 
@@ -15,7 +15,7 @@ One theorem, `FriesClar.fries_clar_polyomino` (file `FriesClar/Proof.lean`), for
 5. every perfect matching has at most 5 pairwise vertex-disjoint alternating cells (so the Clar number is 5);
 6. in a perfect matching with 8 alternating cells, every set of pairwise vertex-disjoint alternating cells has at most 4 cells.
 
-Together: no largest Clar set is contained in a largest Fries set. The proof lists all perfect matchings with an enumerator that is proved complete in Lean (`enum_complete`); the list has 116 members (`anchor_116` in `FriesClar/Anchors.lean`, which also checks 24 vertices, 34 edges and one Clar set of size 5). The counts are then computed by Lean's kernel (`decide +kernel`).
+Reading the 11 cells as the inner faces (see below), no largest Clar set is contained in a largest Fries set. The proof lists all perfect matchings with an enumerator that is proved complete in Lean (`enum_complete`); the list has 116 members (`anchor_116` in `FriesClar/Anchors.lean`, which also checks 24 vertices, 34 edges and one Clar set of size 5). The counts are then computed by Lean's kernel (`decide +kernel`).
 
 ## What is NOT proved in Lean
 
@@ -48,7 +48,7 @@ See BUILD_LOG.txt for the commands and their output: `lake build`, the axioms of
 
 ## Source of the question and of the graph
 
-K. Bérczi-Kovács and A. Frank, "A network flow approach to a common generalization of Clar and Fries numbers", Discrete Mathematics 347 (2024), article 114145, doi:10.1016/j.disc.2024.114145 (arXiv:2307.03285). The graph is the 11-square polyomino described in the public record doi:10.5281/zenodo.24064869 (cells with lower-left corners (0,0), (1,-2), (1,-1), (1,0), (1,1), (2,0), (3,-2), (3,-1), (3,0), (3,1), (4,0)).
+E. Bérczi-Kovács and A. Frank, "A network flow approach to a common generalization of Clar and Fries numbers", Discrete Mathematics 347 (2024), article 114145, doi:10.1016/j.disc.2024.114145 (arXiv:2307.03285). The graph is the 11-square polyomino described in the public record doi:10.5281/zenodo.24064869 (cells with lower-left corners (0,0), (1,-2), (1,-1), (1,0), (1,1), (2,0), (3,-2), (3,-1), (3,0), (3,1), (4,0)).
 
 ## Use of AI
 
